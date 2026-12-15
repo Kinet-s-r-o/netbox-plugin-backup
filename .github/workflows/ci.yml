@@ -68,6 +68,7 @@ jobs:
           required = (
               "migrations/0029_download_zip_encryption.py",
               "migrations/0030_operationalsettings_disabled_driver_ids.py",
+              "migrations/0031_configartifact_object_type_public.py",
               "services/driver_selection.py",
               "templates/netbox_config_backup/inc/settings_drivers.html",
               "forms_filters.py",

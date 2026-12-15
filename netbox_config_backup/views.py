@@ -44,6 +44,7 @@ from .choices import (
     RunStatusChoices,
     SSHHostKeyPolicyChoices,
 )
+from .compatibility import TESTED_SERIES, current_netbox_version, untested_netbox_version
 from .drivers import driver_registry
 from .jobs import (
     BACKUP_QUEUE,
@@ -274,6 +275,8 @@ class ConfigBackupHomeView(PermissionRequiredMixin, LoginRequiredMixin, Template
                     "netbox_config_backup.add_backuptarget"
                 ),
                 "backup_worker_available": _backup_worker_available(),
+                "untested_netbox_version": untested_netbox_version(current_netbox_version()),
+                "tested_netbox_series": "{}.{}".format(*TESTED_SERIES),
             }
         )
         return context

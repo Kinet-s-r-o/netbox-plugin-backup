@@ -866,8 +866,9 @@ konfigurácie aj jej stiahnutie potrebuje používateľ akciu **View** na oboch 
 objektov **Config revision** a **Config artifact** (náhľad, diff aj download majú
 rovnaké práva). Bez **Config artifact** používateľ revision vidí, ale tlačidlá
 **View** a **Download** sa nezobrazia a obsah vráti 403. Superuser tieto kontroly
-obchádza, preto mu to funguje vždy. Po aktualizácii pluginu spusti
-`python manage.py migrate`, aby sa **Config artifact** objavil v zozname typov objektov.
+obchádza, preto mu to funguje vždy. Typ **Config artifact** sprístupní migrácia
+`0031_configartifact_object_type_public`; aplikuje ju bežný krok `migrate`, ktorý
+Docker obraz NetBoxu spúšťa pri štarte vždy, keď čaká nejaká migrácia.
 
 ## 20. Podporované drivery
 

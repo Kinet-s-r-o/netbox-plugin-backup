@@ -19,7 +19,9 @@ else:
         description = "Read-only, auditable configuration backups for NetBox devices."
         version = __version__
         min_version = "4.6.0"
-        max_version = "4.6.99"
+        # Deliberately wide: exceeding this disables the plugin. Whether a newer NetBox
+        # was actually verified is reported by compatibility.TESTED_SERIES instead.
+        max_version = "5.99.99"
         base_url = "config-backup"
         queues: ClassVar[list[str]] = ["backup"]
         middleware: ClassVar[list[str]] = [
@@ -82,8 +84,24 @@ else:
         def ready(self):
             super().ready()
             from . import jobs  # noqa: F401
+            from .compatibility import (
+                TESTED_SERIES,
+                current_netbox_version,
+                untested_netbox_version,
+            )
             from .events import register_event_types
             from .metrics import register_metrics_collector
+
+            if untested := untested_netbox_version(current_netbox_version()):
+                import logging
+
+                logging.getLogger(__name__).warning(
+                    "NetBox %s is newer than the %d.%d series this Config Backup release "
+                    "was tested on. Verify migrations, system checks and a backup run "
+                    "before relying on it.",
+                    untested,
+                    *TESTED_SERIES,
+                )
 
             register_event_types()
             register_metrics_collector()

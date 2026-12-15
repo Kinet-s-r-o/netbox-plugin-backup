@@ -11,7 +11,9 @@ be deleted from an installation which may already have applied them.
 - Users with a hand-made NetBox permission could open a revision but never view or
   download its configuration, because **Config artifact** was a private model and
   NetBox hides those from the Object permissions form. It is now selectable.
-  Run `python manage.py migrate` after upgrading so NetBox refreshes the object type.
+  Migration 0031 refreshes the stored object type, so the normal upgrade `migrate`
+  step (which the NetBox Docker image runs on start when a migration is pending)
+  applies it without a separate command.
   Secret-holding models stay private. Superusers and the command-created groups
   were unaffected.
 - The Revisions list now has **View** and **Download** row actions, as the device
@@ -46,6 +48,13 @@ be deleted from an installation which may already have applied them.
 - Selecting multiple backup devices and choosing **Edit** now opens a real
   bulk-edit form instead of resolving the invalid `/targets/None` detail URL.
   Shared schedule settings are recalculated after the update.
+
+### Changed
+
+- The hard NetBox maximum is widened from 4.6.99 to 5.99.99 so a newer NetBox no longer
+  disables the plugin. A separate tested-version marker (`compatibility.TESTED_SERIES`,
+  currently 4.6) makes the plugin log a warning and show an "Untested NetBox version"
+  banner on the Overview page when NetBox is newer than the verified series.
 
 ### Added
 

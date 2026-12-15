@@ -499,9 +499,11 @@ Permissions built by hand in **Admin > Object permissions** must grant `view` on
 **Config revision** and **Config artifact** for a user to open or download stored
 configuration; the preview, diff and download share the same rights. Without
 **Config artifact** the user sees the revision but gets no **View**/**Download**
-actions and a 403 on the content. Superusers bypass these checks. After upgrading, run
-`python manage.py migrate` so NetBox lists **Config artifact** among the object types.
-The groups from `config_backup_create_rbac_groups` already include both.
+actions and a 403 on the content. Superusers bypass these checks. Migration
+`0031_configartifact_object_type_public` makes **Config artifact** selectable; it is
+applied by the normal `migrate` step, which the NetBox Docker image runs on start
+whenever a migration is pending. The groups from `config_backup_create_rbac_groups`
+already include both.
 
 ### Device drivers
 

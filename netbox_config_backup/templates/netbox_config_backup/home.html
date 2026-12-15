@@ -18,6 +18,16 @@
   {% endif %}
 </div>
 
+{% if untested_netbox_version %}
+<div class="alert alert-warning d-flex gap-3 align-items-start" role="alert">
+  <i class="mdi mdi-alert-outline fs-2" aria-hidden="true"></i>
+  <div>
+    <div class="fw-semibold">Untested NetBox version</div>
+    <div>NetBox {{ untested_netbox_version }} is newer than the {{ tested_netbox_series }} series this Config Backup release was tested on. Verify migrations, system checks and a backup run before relying on it.</div>
+  </div>
+</div>
+{% endif %}
+
 {% if backup_worker_available is False %}
 <div class="alert alert-danger d-flex gap-3 align-items-start" role="alert">
   <i class="mdi mdi-server-off fs-2" aria-hidden="true"></i>
